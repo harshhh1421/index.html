@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do You Love Me?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: pink;
+        font-family: 'Comic Sans MS', cursive;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        position: relative;
+        width: 300px;
+    }
+
+    h1 {
+        color: hotpink;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        position: relative;
+    }
+
+    #yes {
+        background: hotpink;
+        color: white;
+    }
+
+    #no {
+        background: lightgray;
+    }
+
+    .dialog {
+        display: none;
+        font-size: 22px;
+        color: deeppink;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Do you love me? 💌</h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😐</button>
+</div>
+
+<script>
+let noCount = 0;
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+
+noBtn.addEventListener("mouseover", () => {
+    noCount++;
+
+    if (noCount < 25) {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    if (noCount === 20) {
+        noBtn.innerText = "Are you sure? 😏";
+    }
+
+    if (noCount === 25) {
+        noBtn.innerText = "Yes 💖";
+        noBtn.style.background = "hotpink";
+        noBtn.style.color = "white";
+        noBtn.removeEventListener("mouseover", arguments.callee);
+        noBtn.onclick = showLove;
+    }
+});
+
+yesBtn.onclick = showLove;
+
+function showLove() {
+    card.innerHTML = `
+        <h1>Thank you baby 😘💖</h1>
+        <p class="dialog">I knew it! 💕</p>
+    `;
+}
+</script>
+
+</body>
+</html>
